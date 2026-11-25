@@ -7,6 +7,8 @@
 - Deprecated the `connection_string` argument of `CrateDBChatMessageHistory`.
   Use `connection` instead
 - Fixed `CrateDBChatMessageHistory` with current langchain-community
+- Removed `CrateDBRetriever`, a stub that raised `NotImplementedError` when
+  created. Use `CrateDBVectorStore.as_retriever()` instead
 
 ## v0.2.1 - 2026-06-19
 - Verified support for Python 3.14
