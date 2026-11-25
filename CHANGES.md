@@ -3,6 +3,10 @@
 ## Unreleased
 - Raised the minimum to sqlalchemy-cratedb 0.43.1 and removed the
   import-time patch of its dialect
+- Updated to langchain 1.6 and langchain-postgres 0.0.19
+- Deprecated the `connection_string` argument of `CrateDBChatMessageHistory`.
+  Use `connection` instead
+- Fixed `CrateDBChatMessageHistory` with current langchain-community
 
 ## v0.2.1 - 2026-06-19
 - Verified support for Python 3.14

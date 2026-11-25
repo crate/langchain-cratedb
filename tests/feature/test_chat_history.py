@@ -18,6 +18,7 @@ from langchain_core.messages import (
 )
 
 from langchain_cratedb.chat_history import CrateDBChatMessageHistory
+from tests.settings import CONNECTION_STRING
 
 
 @pytest.fixture(autouse=True)
@@ -63,6 +64,22 @@ def test_add_messages(
     assert isinstance(messages[1], AIMessage)
     assert messages[0].content == "Hello!"
     assert messages[1].content == "Hi there!"
+
+
+def test_connection_string_is_deprecated_alias_of_connection(engine: sa.Engine) -> None:
+    with pytest.warns(DeprecationWarning, match="connection_string"):
+        history = CrateDBChatMessageHistory(
+            session_id="123",
+            connection_string=CONNECTION_STRING,
+            table_name="test_table",
+        )
+    history.add_user_message("Hello!")
+
+    reader = CrateDBChatMessageHistory(
+        session_id="123", connection=engine, table_name="test_table"
+    )
+    assert [m.content for m in reader.messages] == ["Hello!"]
+    reader.clear()
 
 
 def test_multiple_sessions(
