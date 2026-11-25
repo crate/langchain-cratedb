@@ -5,6 +5,8 @@
 - Raised the minimum to sqlalchemy-cratedb 0.43.1 and removed the
   import-time patch of its dialect
 - Widened the langchain requirement to allow langchain 1.4 up to 1.7
+- Removed `CrateDBRetriever`, a stub that raised `NotImplementedError` when
+  created. Use `CrateDBVectorStore.as_retriever()` instead
 
 ## v0.2.1 - 2026-06-19
 - Verified support for Python 3.14
