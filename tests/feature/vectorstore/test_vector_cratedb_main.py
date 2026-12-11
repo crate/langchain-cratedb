@@ -519,6 +519,14 @@ def get_vectorstore(
     *, embedding: Optional[Embeddings] = None
 ) -> Generator[CrateDBVectorStore, None, None]:
     """Get a pre-populated-vectorstore"""
+    # One document first, so every metadata column exists before the rows are
+    # spread over the shards.
+    CrateDBVectorStore.from_documents(
+        documents=DOCUMENTS[:1],
+        collection_name="test_collection",
+        embedding=embedding or FakeEmbeddingsWithAdaDimension(),
+        connection=CONNECTION_STRING,
+    )
     store = CrateDBVectorStore.from_documents(
         documents=DOCUMENTS,
         collection_name="test_collection",
