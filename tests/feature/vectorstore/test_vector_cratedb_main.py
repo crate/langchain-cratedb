@@ -589,6 +589,10 @@ def test_cratedb_with_metadata_filters_5(
 
 
 # TODO: Missing at upstream `langchain-postgres`.
+@pytest.mark.xfail(
+    strict=False,
+    reason="CrateDB nightly loses a metadata key whose value is NULL",
+)
 @pytest.mark.parametrize("test_filter, expected_ids", TYPE_6_FILTERING_TEST_CASES)
 def test_cratedb_with_metadata_filters_6(
     cratedb: CrateDBVectorStore,
