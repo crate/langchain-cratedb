@@ -36,18 +36,22 @@ def test_file(run_file: t.Callable, file: Path) -> None:
     Execute Python code, one test case per .py file.
 
     Skip test cases that need a service this machine does not provide: an
-    OpenAI API key, or a reachable Ollama server.
+    OpenAI API key and credits, or a reachable Ollama server.
     """
     if file.name in SKIP_FILES:
         raise pytest.skip(f"FIXME: Skipping file: {file.name}")
     try:
         run_file(file)
     except openai.OpenAIError as ex:
-        if "The api_key client option must be set" not in str(ex):
-            raise
-        raise pytest.skip(
-            "Skipping test because `OPENAI_API_KEY` is not defined"
-        ) from ex
+        if "Missing credentials" in str(ex):
+            raise pytest.skip(
+                "Skipping test because `OPENAI_API_KEY` is not defined"
+            ) from ex
+        if "no credits remaining" in str(ex):
+            raise pytest.skip(
+                "Skipping test because the OpenAI account has no credits"
+            ) from ex
+        raise
     except ConnectionError as ex:
         if "Failed to connect to Ollama" not in str(ex):
             raise
