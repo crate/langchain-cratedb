@@ -1,6 +1,7 @@
 # LangChain CrateDB Adapter Changelog
 
 ## Unreleased
+- Dropped support for Python 3.10
 - Raised the minimum to sqlalchemy-cratedb 0.43.1 and removed the
   import-time patch of its dialect
 
