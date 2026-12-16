@@ -104,7 +104,7 @@ def test_old_sqlite_llm_caching() -> None:
 
 
 async def test_chat_model_caching() -> None:
-    prompt: List[BaseMessage] = [HumanMessage(content="How are you?", id=None)]
+    prompt: List[BaseMessage] = [HumanMessage(content="How are you?")]
     response = "Test response"
     cached_response = "Cached test response"
     cached_message = AIMessage(content=cached_response)
@@ -137,7 +137,7 @@ async def test_chat_model_caching() -> None:
 
 
 async def test_chat_model_caching_params() -> None:
-    prompt: List[BaseMessage] = [HumanMessage(content="How are you?", id=None)]
+    prompt: List[BaseMessage] = [HumanMessage(content="How are you?")]
     response = "Test response"
     cached_response = "Cached test response"
     cached_message = AIMessage(content=cached_response)
