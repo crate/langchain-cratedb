@@ -33,8 +33,8 @@ def test_notebook(notebook: Path) -> None:
     """
     Execute Jupyter Notebook, one test case per .ipynb file.
 
-    Skip test cases that trip when no OpenAI API key is configured, or when
-    its account has no credits.
+    Skip test cases that trip when no OpenAI API key is configured, when its
+    account has no credits, or when it has retired the model.
     """
     if notebook.name in SKIP_NOTEBOOKS:
         raise pytest.skip(f"FIXME: Excluding notebook: {notebook.name}")
@@ -48,5 +48,9 @@ def test_notebook(notebook: Path) -> None:
         if "no credits remaining" in str(ex):
             raise pytest.skip(
                 "Skipping test because the OpenAI account has no credits"
+            ) from ex
+        if "has been deprecated" in str(ex):
+            raise pytest.skip(
+                "Skipping test because OpenAI has retired the model"
             ) from ex
         raise
