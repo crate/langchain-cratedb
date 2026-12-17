@@ -31,7 +31,7 @@ Synopsis::
     python examples/basic/vector_ollama.py
 """  # noqa: E501
 # /// script
-# requires-python = ">=3.10"
+# requires-python = ">=3.11"
 # dependencies = [
 #   "langchain-cratedb",
 #   "langchain-ollama",

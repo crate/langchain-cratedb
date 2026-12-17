@@ -25,7 +25,7 @@ Synopsis::
     python examples/basic/pdf.py
 """  # noqa: E501
 # /// script
-# requires-python = ">=3.10"
+# requires-python = ">=3.11"
 # dependencies = [
 #   "langchain-cratedb",
 #   "langchain-community",

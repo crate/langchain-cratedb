@@ -47,8 +47,6 @@ classifiers = [
   "Programming Language :: ML",
   "Programming Language :: Python",
   "Programming Language :: Python :: 3 :: Only",
-  "Programming Language :: Python :: 3.9",
-  "Programming Language :: Python :: 3.10",
   "Programming Language :: Python :: 3.11",
   "Programming Language :: Python :: 3.12",
   "Programming Language :: Python :: 3.13",
@@ -90,12 +88,12 @@ pretty = true
 "Release Notes" = "https://github.com/crate/langchain-cratedb/releases"
 
 [tool.poetry.dependencies]
-python = ">=3.10,<4.0"
+python = ">=3.11,<4.0"
 langchain-community = "<0.5"
-langchain = ">=1,<1.4"
+langchain = ">=1,<1.8"
 langchain-classic = "<2"
 langchain-postgres = "==0.0.17"
-sqlalchemy-cratedb = ">=0.40.1"
+sqlalchemy-cratedb = ">=0.43.1"
 
 [tool.ruff.lint]
 
