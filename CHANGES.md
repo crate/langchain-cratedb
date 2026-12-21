@@ -1,6 +1,8 @@
 # LangChain CrateDB Adapter Changelog
 
 ## Unreleased
+- Vector store: Raise a clear error when the embedding size exceeds
+  CrateDB's `FLOAT_VECTOR` limit of 2048.
 
 ## v0.3.0 - 2026-12-18
 - Verified support for Python 3.14

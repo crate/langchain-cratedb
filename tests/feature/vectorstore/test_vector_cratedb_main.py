@@ -625,3 +625,13 @@ def test_invalid_filters(cratedb: CrateDBVectorStore, invalid_filter: Any) -> No
     """Verify that invalid filters raise an error."""
     with pytest.raises(ValueError):
         cratedb._create_filter_clause(invalid_filter)
+
+
+def test_cratedb_embedding_size_exceeds_limit() -> None:
+    """Embeddings larger than CrateDB's FLOAT_VECTOR limit fail before any DDL."""
+    store = CrateDBVectorStore(
+        embeddings=FakeEmbeddingsWithAdaDimension(),
+        connection=CONNECTION_STRING,
+    )
+    with pytest.raises(ValueError, match="exceeds CrateDB's FLOAT_VECTOR limit"):
+        store._init_models([0.0] * 3072)

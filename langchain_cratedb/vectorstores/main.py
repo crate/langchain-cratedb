@@ -262,6 +262,12 @@ class CrateDBVectorStore(PGVector):
         self._init_models_with_dimensionality(size=size)
 
     def _init_models_with_dimensionality(self, size: int) -> None:
+        if size > 2048:
+            raise ValueError(
+                f"Embedding size {size} exceeds CrateDB's FLOAT_VECTOR limit of 2048. "
+                "Reduce it on the embedding model, "
+                "e.g. OpenAIEmbeddings(model=..., dimensions=1536)."
+            )
         mf = ModelFactory(dimensions=size)
         self.BaseModel, self.CollectionStore, self.EmbeddingStore = (
             mf.BaseModel,  # type: ignore[assignment]
