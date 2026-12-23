@@ -44,6 +44,8 @@ from langchain_cratedb.vectorstores.model import ModelFactory
 # > -- https://github.com/crate/crate/issues/15768
 DEFAULT_DISTANCE_STRATEGY = DistanceStrategy.EUCLIDEAN
 
+FLOAT_VECTOR_MAX_DIMENSIONS = 2048
+
 COMPARISONS_TO_NATIVE = {
     "$eq": "=",
     "$ne": "!=",
@@ -262,6 +264,13 @@ class CrateDBVectorStore(PGVector):
         self._init_models_with_dimensionality(size=size)
 
     def _init_models_with_dimensionality(self, size: int) -> None:
+        if size > FLOAT_VECTOR_MAX_DIMENSIONS:
+            raise ValueError(
+                f"Embedding size {size} exceeds CrateDB's FLOAT_VECTOR limit "
+                f"of {FLOAT_VECTOR_MAX_DIMENSIONS}. "
+                "Reduce it on the embedding model, "
+                "e.g. OpenAIEmbeddings(model=..., dimensions=1536)."
+            )
         mf = ModelFactory(dimensions=size)
         self.BaseModel, self.CollectionStore, self.EmbeddingStore = (
             mf.BaseModel,  # type: ignore[assignment]

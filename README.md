@@ -81,6 +81,10 @@ Retrieval-Augmented Generation (RAG) combines a retrieval system, which fetches
 relevant documents, with a generative model, allowing it to incorporate external
 knowledge for more accurate and informed responses.
 
+CrateDB's `FLOAT_VECTOR` holds at most 2048 dimensions. Models with larger
+default output need their `dimensions` parameter set, 
+e.g. `OpenAIEmbeddings(model="text-embedding-3-large", dimensions=1536)`.
+
 - [Example: Basic vector search]
 - [Example: Basic RAG]
 - [Example: Advanced RAG with use case]
