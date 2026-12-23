@@ -13,6 +13,7 @@ from langchain_core.embeddings import Embeddings
 from langchain_cratedb.vectorstores import (
     CrateDBVectorStore,
 )
+from langchain_cratedb.vectorstores.main import FLOAT_VECTOR_MAX_DIMENSIONS
 from tests.feature.vectorstore.fake_embeddings import (
     ADA_TOKEN_COUNT,
     ConsistentFakeEmbeddingsWithAdaDimension,
@@ -634,4 +635,4 @@ def test_cratedb_embedding_size_exceeds_limit() -> None:
         connection=CONNECTION_STRING,
     )
     with pytest.raises(ValueError, match="exceeds CrateDB's FLOAT_VECTOR limit"):
-        store._init_models([0.0] * 3072)
+        store._init_models([0.0] * (FLOAT_VECTOR_MAX_DIMENSIONS + 1))
